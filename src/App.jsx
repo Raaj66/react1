@@ -5,7 +5,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { Button } from '@mui/material';
+import { AppBar, Button, Toolbar } from '@mui/material';
 import { DeleteOutlineRounded, EditOutlined } from '@mui/icons-material';
 
 const rows = [
@@ -118,15 +118,19 @@ const rows = [
 
 export default function BasicTable() {
   return (
+    <>
+    <AppBar position='static'>
+      <Toolbar></Toolbar>
+    </AppBar>
     <TableContainer component={Paper} sx={{ height: 500 }}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table" stickyHeader>
         <TableHead >
           <TableRow >
-            <TableCell style={{ backgroundColor: "red" }}>Quick Action</TableCell>
-            <TableCell align="right" style={{ backgroundColor: "red" }}>P3 ID</TableCell>
-            <TableCell align="right" style={{ backgroundColor: "red" }}>Project Name</TableCell>
-            <TableCell align="right" style={{ backgroundColor: "red" }}>SDLC Phase</TableCell>
-            <TableCell align="right" style={{ backgroundColor: "red" }}>Action</TableCell>
+            <TableCell >Quick Action</TableCell>
+            <TableCell align="right">P3 ID</TableCell>
+            <TableCell align="right">Project Name</TableCell>
+            <TableCell align="right">SDLC Phase</TableCell>
+            <TableCell align="right">Action</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -150,6 +154,8 @@ export default function BasicTable() {
         </TableBody>
       </Table>
     </TableContainer>
+    </>
+
   );
 }
 
